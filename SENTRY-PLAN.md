@@ -39,4 +39,4 @@ Core logic lives in a framework-free TS package (src/core) with a pure rank() an
 - [x] 12. Catch unknown-id errors in CLI act and print a clean message with exit 1 instead of a stack trace
 - [x] 13. Fix the reviewqueue bin entry (build/compile or use tsx shebang) so the installed bin runs, and align README examples
 - [x] 14. Pin/document the dev server port and silence or fix extensionless-import warnings in vite.config.ts
-- [ ] 15. Return structured validation errors (code/message) from POST /api/act for unknown actions
+- [x] 15. Return structured validation errors (code/message) from POST /api/act for unknown actions

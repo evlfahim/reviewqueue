@@ -59,7 +59,7 @@ reviewqueue act ci-1 approve
 `npm run dev` serves the Vite app from `web/`. The dev server includes a small `/api` middleware (in `vite.config.ts`) that calls the framework-free core:
 
 - `GET /api/items` — ranked items
-- `POST /api/act` — `{ id, action, note?, snoozeUntil? }`
+- `POST /api/act` — `{ id, action, note?, snoozeUntil? }`. Errors return `{ error: { code, message } }` with codes `missing_fields`, `unknown_action`, `item_not_found`, `item_done`, `review_failed`, `internal_error`.
 - `POST /api/sync` / `POST /api/seed` — poll sources, re-rank
 
 Environment: `REVIEWQUEUE_DB` (default `reviewqueue.db`), `REVIEWQUEUE_FIXTURES` (default `tests/fixtures`).

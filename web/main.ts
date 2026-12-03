@@ -29,7 +29,8 @@ async function act(id: string, action: string) {
   });
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
-    alert(err.error ?? "Action failed");
+    const msg = err?.error?.message ?? err?.error ?? "Action failed";
+    alert(msg);
     return;
   }
   await load();

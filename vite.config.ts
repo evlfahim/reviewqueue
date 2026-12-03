@@ -1,7 +1,7 @@
 import { defineConfig, type Plugin } from "vite";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { Store, rank, review, syncSources } from "./src/core/index.js";
-import type { ActionType } from "./src/core/types.js";
+import { Store, rank, syncSources } from "./src/core/index.js";
+import { handleAct } from "./src/server/api.js";
 
 const DB_PATH = process.env.REVIEWQUEUE_DB ?? "reviewqueue.db";
 const FIXTURES = process.env.REVIEWQUEUE_FIXTURES ?? "tests/fixtures";
@@ -28,10 +28,9 @@ function apiPlugin(): Plugin {
             if (req.method === "GET" && url.pathname === "/items") {
               send(200, { items: rank(store.listItems()) });
             } else if (req.method === "POST" && url.pathname === "/act") {
-              const { id, action, note, snoozeUntil } = await readBody();
-              if (!id || !action) return send(400, { error: "id and action required" });
-              const res2 = review(store, id, { type: action as ActionType, note, snoozeUntil });
-              send(200, { item: res2.item, ranked: res2.ranked });
+              const body = await readBody();
+              const r = handleAct(store, body);
+              return send(r.status, r.body);
             } else if (req.method === "POST" && url.pathname === "/sync") {
               const r = syncSources(store, { fixturesDir: FIXTURES });
               send(200, { ...r, items: rank(store.listItems()) });
@@ -40,7 +39,7 @@ function apiPlugin(): Plugin {
               send(200, { ...r, items: rank(store.listItems()) });
             } else next();
           } catch (err: any) {
-            send(400, { error: err?.message ?? String(err) });
+            send(400, { error: { code: "internal_error", message: err?.message ?? String(err) } });
           } finally {
             store.close();
           }
