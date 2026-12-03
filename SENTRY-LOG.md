@@ -1,0 +1,1 @@
+- 2026-12-03 07:48 Step 1 done: Scaffolded ReviewQueue: npm init with type=module, installed typescript, vitest, tsx, better-sqlite3 (+@types), vite; added test/test:watch/dev/cli scripts; tsconfig.json (ES2022, strict, bundler resolution); smoke test passes; better-sqlite3 verified working in-memory.

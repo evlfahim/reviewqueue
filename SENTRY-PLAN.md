@@ -26,7 +26,7 @@ Core logic lives in a framework-free TS package (src/core) with a pure rank() an
 
 ## Steps
 - [x] 1. Scaffold project: npm init, install typescript, vitest, better-sqlite3, tsx; add test script
-- [ ] 2. Write core types (ReviewItem, Source, Action) and a failing test for rank()
+- [x] 2. Write core types (ReviewItem, Source, Action) and a failing test for rank()
 - [ ] 3. Implement rank(): score items by urgency/source/age, return top next-action; make tests pass
 - [ ] 4. Implement local store: SQLite schema for items, actions, sources; add add/list/update functions with tests
 - [ ] 5. Implement source adapters: GitHub PR comments/CI (via gh CLI or local JSON fixtures), vault notes (scan markdown files), calendar (parse local .ics)
