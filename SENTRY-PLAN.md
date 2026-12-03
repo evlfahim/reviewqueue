@@ -35,4 +35,4 @@ Core logic lives in a framework-free TS package (src/core) with a pure rank() an
 - [x] 8. Build web UI: Vite page showing ranked list with one-click action buttons calling the core API
 - [x] 9. Add watch mode: poll sources on interval, re-rank, refresh UI
 - [x] 10. Add fixture-based end-to-end test: seed fixtures, run list, assert top item and action flow
-- [ ] 11. Write README: how to run (npm install, npm run dev), how to use CLI/UI, and how to wrap as Obsidian/VS Code plugin (import core package, render sidebar/webview)
+- [x] 11. Write README: how to run (npm install, npm run dev), how to use CLI/UI, and how to wrap as Obsidian/VS Code plugin (import core package, render sidebar/webview)
