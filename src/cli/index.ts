@@ -36,8 +36,13 @@ function cmdAct(id: string, action: string) {
   if (!id || !action) { console.error("Usage: reviewqueue act <id> <approve|reply|snooze|dismiss>"); process.exit(1); }
   const valid: ActionType[] = ["approve", "reply", "snooze", "dismiss"];
   if (!valid.includes(action as ActionType)) { console.error(`Unknown action: ${action}`); process.exit(1); }
-  const res = review(store, id, { type: action as ActionType });
-  console.log(`${action}: ${res.item.id} -> ${res.item.status}`);
+  try {
+    const res = review(store, id, { type: action as ActionType });
+    console.log(`${action}: ${res.item.id} -> ${res.item.status}`);
+  } catch (err: any) {
+    console.error(err?.message ?? String(err));
+    process.exit(1);
+  }
 }
 
 function cmdSync() {
