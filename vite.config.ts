@@ -1,7 +1,7 @@
 import { defineConfig, type Plugin } from "vite";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { Store, rank, review, syncSources } from "./src/core/index";
-import type { ActionType } from "./src/core/types";
+import { Store, rank, review, syncSources } from "./src/core/index.js";
+import type { ActionType } from "./src/core/types.js";
 
 const DB_PATH = process.env.REVIEWQUEUE_DB ?? "reviewqueue.db";
 const FIXTURES = process.env.REVIEWQUEUE_FIXTURES ?? "tests/fixtures";
@@ -53,5 +53,5 @@ function apiPlugin(): Plugin {
 export default defineConfig({
   root: "web",
   plugins: [apiPlugin()],
-  server: { port: 5173 },
+  server: { port: 5173, strictPort: true },
 });

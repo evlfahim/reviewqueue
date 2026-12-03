@@ -14,7 +14,7 @@ No paid services. Everything runs locally: SQLite storage, plain web UI, TypeScr
 ```bash
 npm install
 npm run build      # compiles src/ -> dist/ (bin + core package)
-npm run dev        # starts the web UI on http://localhost:5173
+npm run dev        # starts the web UI on http://localhost:5173 (strictPort: fails fast if 5173 is taken)
 ```
 
 Seed the queue from the bundled fixtures (or sync live sources):
