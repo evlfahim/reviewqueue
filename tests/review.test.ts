@@ -1,7 +1,7 @@
 import { test, expect, beforeEach } from "vitest";
-import { Store } from "../src/core/store";
-import { review } from "../src/core/review";
-import type { ReviewItem } from "../src/core/types";
+import { Store } from "../src/core/store.js";
+import { review } from "../src/core/review.js";
+import type { ReviewItem } from "../src/core/types.js";
 
 const now = new Date("2026-12-03T12:00:00Z");
 const item = (over: Partial<ReviewItem>): ReviewItem => ({

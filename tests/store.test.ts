@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach } from "vitest";
-import { Store } from "../src/core/store";
-import type { ReviewItem } from "../src/core/types";
+import { Store } from "../src/core/store.js";
+import type { ReviewItem } from "../src/core/types.js";
 
 const item = (over: Partial<ReviewItem> = {}): ReviewItem => ({
   id: "i1", sourceId: "s1", sourceType: "ci", title: "Build failed",

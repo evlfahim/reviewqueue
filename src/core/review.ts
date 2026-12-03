@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
-import type { ActionType, ReviewAction, ReviewItem, RankedItem } from "./types";
-import { rank } from "./rank";
-import type { Store } from "./store";
+import type { ActionType, ReviewAction, ReviewItem, RankedItem } from "./types.js";
+import { rank } from "./rank.js";
+import type { Store } from "./store.js";
 
 export interface ReviewInput {
   type: ActionType;

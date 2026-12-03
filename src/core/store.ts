@@ -1,5 +1,5 @@
 import Database from "better-sqlite3";
-import type { ReviewItem, ReviewAction, Source, SourceType, Urgency, ActionType } from "./types";
+import type { ReviewItem, ReviewAction, Source, SourceType, Urgency, ActionType } from "./types.js";
 
 export class Store {
   private db: Database.Database;

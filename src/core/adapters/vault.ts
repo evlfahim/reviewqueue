@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
-import type { ReviewItem, Source } from "../types";
+import type { ReviewItem, Source } from "../types.js";
 
 // Scan a markdown vault for notes. Notes with a "review" tag (or frontmatter status: review) become items.
 export function vaultSource(vaultPath: string): Source {

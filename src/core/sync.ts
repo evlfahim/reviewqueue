@@ -1,8 +1,8 @@
-import { loadGithubFixture } from "./adapters/github";
-import { vaultItems, vaultSource } from "./adapters/vault";
-import { calendarItems, calendarSource } from "./adapters/calendar";
-import type { Store } from "./store";
-import type { ReviewItem } from "./types";
+import { loadGithubFixture } from "./adapters/github.js";
+import { vaultItems, vaultSource } from "./adapters/vault.js";
+import { calendarItems, calendarSource } from "./adapters/calendar.js";
+import type { Store } from "./store.js";
+import type { ReviewItem } from "./types.js";
 
 export interface SyncOptions {
   fixturesDir?: string;

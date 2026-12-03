@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import type { ReviewItem, Source } from "../types";
+import type { ReviewItem, Source } from "../types.js";
 
 // Parse a local .ics file into calendar review items.
 export function calendarSource(path: string): Source {

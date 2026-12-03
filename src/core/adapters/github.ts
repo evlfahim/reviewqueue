@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import type { ReviewItem, Source } from "../types";
+import type { ReviewItem, Source } from "../types.js";
 
 // GitHub PR comments/CI via local JSON fixtures (or gh CLI output saved to a file).
 // Fixture shape: { sourceId, sourceLabel, items: [{ id, title, body?, urgency?, createdAt, dueAt?, meta? }] }

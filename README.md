@@ -13,13 +13,14 @@ No paid services. Everything runs locally: SQLite storage, plain web UI, TypeScr
 
 ```bash
 npm install
+npm run build      # compiles src/ -> dist/ (bin + core package)
 npm run dev        # starts the web UI on http://localhost:5173
 ```
 
 Seed the queue from the bundled fixtures (or sync live sources):
 
 ```bash
-npm run cli -- seed        # or: reviewqueue seed
+npm run cli -- seed        # or, after npm link / npm install -g: reviewqueue seed
 ```
 
 Then open http://localhost:5173 — you'll see the ranked list with a highlighted "Next" card and one-click Approve / Reply / Snooze / Dismiss buttons. Refresh re-syncs sources; the Watch toggle polls every 5 seconds.
@@ -34,13 +35,23 @@ npm run cli -- seed                          # load fixtures into the DB
 npm run cli -- sync                          # poll sources and upsert
 ```
 
+Or use the installed `reviewqueue` bin directly (after `npm link` or a global install):
+
+```bash
+reviewqueue list
+reviewqueue next
+reviewqueue act <id> <approve|reply|snooze|dismiss>
+reviewqueue seed
+reviewqueue sync
+```
+
 Flags: `--db <path>` (default `reviewqueue.db`), `--fixtures <dir>` (default `tests/fixtures`).
 
 Example:
 
 ```bash
-npm run cli -- next
-npm run cli -- act ci-1 approve
+reviewqueue next
+reviewqueue act ci-1 approve
 ```
 
 ## Web UI
@@ -79,7 +90,8 @@ npm test
 The core is framework-free and dependency-light (only `better-sqlite3`), so it can be imported directly:
 
 ```ts
-import { Store, rank, review, syncSources } from "reviewqueue/core";
+import { Store, rank, review, syncSources } from "reviewqueue";
+// or: import { Store, rank, review, syncSources } from "reviewqueue/core";
 
 const store = new Store("path/to/queue.db");
 const ranked = rank(store.listItems());

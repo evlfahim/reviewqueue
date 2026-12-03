@@ -37,6 +37,6 @@ Core logic lives in a framework-free TS package (src/core) with a pure rank() an
 - [x] 10. Add fixture-based end-to-end test: seed fixtures, run list, assert top item and action flow
 - [x] 11. Write README: how to run (npm install, npm run dev), how to use CLI/UI, and how to wrap as Obsidian/VS Code plugin (import core package, render sidebar/webview)
 - [x] 12. Catch unknown-id errors in CLI act and print a clean message with exit 1 instead of a stack trace
-- [ ] 13. Fix the reviewqueue bin entry (build/compile or use tsx shebang) so the installed bin runs, and align README examples
+- [x] 13. Fix the reviewqueue bin entry (build/compile or use tsx shebang) so the installed bin runs, and align README examples
 - [ ] 14. Pin/document the dev server port and silence or fix extensionless-import warnings in vite.config.ts
 - [ ] 15. Return structured validation errors (code/message) from POST /api/act for unknown actions

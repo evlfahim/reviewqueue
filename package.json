@@ -2,15 +2,17 @@
   "name": "reviewqueue",
   "version": "1.0.0",
   "description": "Local-first review queue",
-  "main": "src/core/index.ts",
+  "main": "dist/core/index.js",
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
     "dev": "vite",
     "cli": "tsx src/cli/index.ts",
     "reviewqueue": "tsx src/cli/index.ts",
-    "build": "vite build",
-    "preview": "vite preview"
+    "build": "tsc -p tsconfig.build.json",
+    "preview": "vite preview",
+    "prepack": "npm run build",
+    "build:web": "vite build"
   },
   "keywords": [],
   "author": "",
@@ -28,6 +30,21 @@
     "better-sqlite3": "^13.2.0"
   },
   "bin": {
-    "reviewqueue": "src/cli/index.ts"
-  }
+    "reviewqueue": "dist/cli/index.js"
+  },
+  "types": "dist/core/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "web"
+  ]
 }

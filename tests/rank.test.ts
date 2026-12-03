@@ -1,6 +1,6 @@
 import { test, expect } from "vitest";
-import { rank } from "../src/core/rank";
-import type { ReviewItem } from "../src/core/types";
+import { rank } from "../src/core/rank.js";
+import type { ReviewItem } from "../src/core/types.js";
 
 const now = new Date("2026-12-03T12:00:00Z");
 const item = (over: Partial<ReviewItem>): ReviewItem => ({

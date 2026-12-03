@@ -2,7 +2,7 @@ import { describe, it, expect, beforeEach, afterEach } from "vitest";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { Store, syncSources, rank, review } from "../src/core/index";
+import { Store, syncSources, rank, review } from "../src/core/index.js";
 
 let dir: string;
 let dbPath: string;

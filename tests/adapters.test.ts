@@ -1,7 +1,7 @@
 import { test, expect } from "vitest";
-import { loadGithubFixture } from "../src/core/adapters/github";
-import { vaultItems, vaultSource } from "../src/core/adapters/vault";
-import { calendarItems, calendarSource } from "../src/core/adapters/calendar";
+import { loadGithubFixture } from "../src/core/adapters/github.js";
+import { vaultItems, vaultSource } from "../src/core/adapters/vault.js";
+import { calendarItems, calendarSource } from "../src/core/adapters/calendar.js";
 
 test("github fixture loads source and items", () => {
   const { source, items } = loadGithubFixture("tests/fixtures/github.json");

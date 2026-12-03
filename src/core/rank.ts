@@ -1,4 +1,4 @@
-import type { ReviewItem, RankedItem, Urgency, SourceType } from "./types";
+import type { ReviewItem, RankedItem, Urgency, SourceType } from "./types.js";
 
 const URGENCY_WEIGHT: Record<Urgency, number> = {
   critical: 100,

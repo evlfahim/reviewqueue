@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { parseArgs } from "node:util";
-import { Store, rank, review, syncSources } from "../core/index";
-import type { ActionType } from "../core/types";
+import { Store, rank, review, syncSources } from "../core/index.js";
+import type { ActionType } from "../core/types.js";
 
 const { values, positionals } = parseArgs({
   args: process.argv.slice(2),
