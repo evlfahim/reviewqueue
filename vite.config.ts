@@ -1,6 +1,6 @@
 import { defineConfig, type Plugin } from "vite";
 import type { IncomingMessage, ServerResponse } from "node:http";
-import { Store, rank, review, loadGithubFixture, vaultItems, calendarItems, githubSource, vaultSource, calendarSource } from "./src/core/index";
+import { Store, rank, review, syncSources } from "./src/core/index";
 import type { ActionType } from "./src/core/types";
 
 const DB_PATH = process.env.REVIEWQUEUE_DB ?? "reviewqueue.db";
@@ -32,18 +32,12 @@ function apiPlugin(): Plugin {
               if (!id || !action) return send(400, { error: "id and action required" });
               const res2 = review(store, id, { type: action as ActionType, note, snoozeUntil });
               send(200, { item: res2.item, ranked: res2.ranked });
+            } else if (req.method === "POST" && url.pathname === "/sync") {
+              const r = syncSources(store, { fixturesDir: FIXTURES });
+              send(200, { ...r, items: rank(store.listItems()) });
             } else if (req.method === "POST" && url.pathname === "/seed") {
-              const gh = loadGithubFixture(`${FIXTURES}/github.json`);
-              const ci = loadGithubFixture(`${FIXTURES}/ci.json`);
-              store.addSource(gh.source); store.addSource(ci.source);
-              for (const i of [...gh.items, ...ci.items]) { try { store.addItem(i); } catch {} }
-              const vSource = vaultSource(`${FIXTURES}/vault`);
-              store.addSource(vSource);
-              for (const i of vaultItems(`${FIXTURES}/vault`)) { try { store.addItem(i); } catch {} }
-              const cSource = calendarSource(`${FIXTURES}/calendar.ics`);
-              store.addSource(cSource);
-              for (const i of calendarItems(`${FIXTURES}/calendar.ics`)) { try { store.addItem(i); } catch {} }
-              send(200, { items: rank(store.listItems()) });
+              const r = syncSources(store, { fixturesDir: FIXTURES });
+              send(200, { ...r, items: rank(store.listItems()) });
             } else next();
           } catch (err: any) {
             send(400, { error: err?.message ?? String(err) });

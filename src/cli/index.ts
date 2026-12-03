@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { parseArgs } from "node:util";
-import { Store, rank, review, loadGithubFixture, vaultItems, calendarItems, githubSource, vaultSource, calendarSource } from "../core/index";
+import { Store, rank, review, syncSources } from "../core/index";
 import type { ActionType } from "../core/types";
 
 const { values, positionals } = parseArgs({
@@ -40,19 +40,14 @@ function cmdAct(id: string, action: string) {
   console.log(`${action}: ${res.item.id} -> ${res.item.status}`);
 }
 
+function cmdSync() {
+  const r = syncSources(store, { fixturesDir: values.fixtures! });
+  console.log(`Synced: +${r.added} added, ${r.updated} updated, ${r.skipped} skipped (${r.total} total)`);
+}
+
 function cmdSeed() {
-  const dir = values.fixtures!;
-  const gh = loadGithubFixture(`${dir}/github.json`);
-  const ci = loadGithubFixture(`${dir}/ci.json`);
-  store.addSource(gh.source); store.addSource(ci.source);
-  for (const i of [...gh.items, ...ci.items]) { try { store.addItem(i); } catch { /* exists */ } }
-  const vSource = vaultSource(`${dir}/vault`);
-  store.addSource(vSource);
-  for (const i of vaultItems(`${dir}/vault`)) { try { store.addItem(i); } catch { /* exists */ } }
-  const cSource = calendarSource(`${dir}/calendar.ics`);
-  store.addSource(cSource);
-  for (const i of calendarItems(`${dir}/calendar.ics`)) { try { store.addItem(i); } catch { /* exists */ } }
-  console.log(`Seeded from ${dir}: ${store.listItems().length} items`);
+  const r = syncSources(store, { fixturesDir: values.fixtures! });
+  console.log(`Seeded from ${values.fixtures}: +${r.added} added, ${r.updated} updated, ${r.skipped} skipped (${r.total} total)`);
 }
 
 switch (cmd) {
@@ -60,8 +55,9 @@ switch (cmd) {
   case "next": cmdNext(); break;
   case "act": cmdAct(positionals[1], positionals[2]); break;
   case "seed": cmdSeed(); break;
+  case "sync": cmdSync(); break;
   default:
-    console.log("Usage: reviewqueue <list|next|act <id> <action>|seed> [--db path] [--fixtures dir]");
+    console.log("Usage: reviewqueue <list|next|act <id> <action>|seed|sync> [--db path] [--fixtures dir]");
     process.exit(cmd ? 1 : 0);
 }
 store.close();

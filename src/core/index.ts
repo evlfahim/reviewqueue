@@ -5,3 +5,4 @@ export * from "./adapters/github";
 export * from "./adapters/vault";
 export * from "./adapters/calendar";
 export * from "./review";
+export * from "./sync";

@@ -16,6 +16,11 @@ async function fetchItems(): Promise<RankedItem[]> {
   return (await res.json()).items;
 }
 
+async function sync(): Promise<void> {
+  const res = await fetch("/api/sync", { method: "POST" });
+  if (!res.ok) throw new Error(await res.text());
+}
+
 async function act(id: string, action: string) {
   const res = await fetch("/api/act", {
     method: "POST",
@@ -57,8 +62,9 @@ function renderItem(item: RankedItem, isNext: boolean): HTMLElement {
   return li;
 }
 
-async function load() {
+async function load(doSync = false) {
   try {
+    if (doSync) await sync();
     const items = await fetchItems();
     listEl.innerHTML = "";
     nextEl.innerHTML = "";
@@ -76,10 +82,13 @@ async function load() {
   }
 }
 
-refreshBtn.addEventListener("click", load);
+refreshBtn.addEventListener("click", () => load(true));
 watchEl.addEventListener("change", () => {
   if (watchTimer) window.clearInterval(watchTimer);
-  if (watchEl.checked) watchTimer = window.setInterval(load, 5000);
+  if (watchEl.checked) {
+    load(true);
+    watchTimer = window.setInterval(() => load(true), 5000);
+  }
 });
 
 load();
