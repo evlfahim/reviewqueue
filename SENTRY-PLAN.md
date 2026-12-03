@@ -30,7 +30,7 @@ Core logic lives in a framework-free TS package (src/core) with a pure rank() an
 - [x] 3. Implement rank(): score items by urgency/source/age, return top next-action; make tests pass
 - [x] 4. Implement local store: SQLite schema for items, actions, sources; add add/list/update functions with tests
 - [x] 5. Implement source adapters: GitHub PR comments/CI (via gh CLI or local JSON fixtures), vault notes (scan markdown files), calendar (parse local .ics)
-- [ ] 6. Implement review(): apply an action (approve/reply/snooze/dismiss), persist, re-rank; test the full flow
+- [x] 6. Implement review(): apply an action (approve/reply/snooze/dismiss), persist, re-rank; test the full flow
 - [ ] 7. Build CLI: reviewqueue list, reviewqueue next, reviewqueue act <id> <action>; verify with fixtures
 - [ ] 8. Build web UI: Vite page showing ranked list with one-click action buttons calling the core API
 - [ ] 9. Add watch mode: poll sources on interval, re-rank, refresh UI
