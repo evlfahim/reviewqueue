@@ -7,7 +7,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "dev": "vite",
-    "cli": "tsx src/cli/index.ts"
+    "cli": "tsx src/cli/index.ts",
+    "reviewqueue": "tsx src/cli/index.ts"
   },
   "keywords": [],
   "author": "",
@@ -23,5 +24,8 @@
   "type": "module",
   "dependencies": {
     "better-sqlite3": "^13.2.0"
+  },
+  "bin": {
+    "reviewqueue": "src/cli/index.ts"
   }
 }
