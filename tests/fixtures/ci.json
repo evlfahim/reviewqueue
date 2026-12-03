@@ -1,0 +1,8 @@
+{
+  "sourceId": "ci-main",
+  "sourceLabel": "CI main",
+  "sourceType": "ci",
+  "items": [
+    { "id": "ci-1", "title": "Build failed", "urgency": "critical", "createdAt": "2026-12-03T09:00:00Z" }
+  ]
+}

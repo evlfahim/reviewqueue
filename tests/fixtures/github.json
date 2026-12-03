@@ -1,0 +1,9 @@
+{
+  "sourceId": "gh-repo",
+  "sourceLabel": "Repo PRs",
+  "sourceType": "github-pr",
+  "items": [
+    { "id": "pr-1", "title": "Review PR #1", "urgency": "high", "createdAt": "2026-12-03T08:00:00Z" },
+    { "id": "pr-2", "title": "Review PR #2", "urgency": "low", "createdAt": "2026-12-01T08:00:00Z" }
+  ]
+}
