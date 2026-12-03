@@ -25,7 +25,7 @@ TypeScript/Node (core) + plain web UI (Vite) + SQLite (better-sqlite3), no paid 
 Core logic lives in a framework-free TS package (src/core) with a pure rank() and review() API; the web UI and CLI are thin adapters. Wrap as an Obsidian plugin by importing the core package and rendering a sidebar view, or as a VS Code extension by exposing the same core via a webview/tree view.
 
 ## Steps
-- [ ] 1. Scaffold project: npm init, install typescript, vitest, better-sqlite3, tsx; add test script
+- [x] 1. Scaffold project: npm init, install typescript, vitest, better-sqlite3, tsx; add test script
 - [ ] 2. Write core types (ReviewItem, Source, Action) and a failing test for rank()
 - [ ] 3. Implement rank(): score items by urgency/source/age, return top next-action; make tests pass
 - [ ] 4. Implement local store: SQLite schema for items, actions, sources; add add/list/update functions with tests
