@@ -2,7 +2,32 @@
 
 A local-first, single-screen review queue that merges PR comments, CI failures, vault notes and calendar events into one ranked next-action list that ends in a single review action.
 
+![Desktop screenshot](docs/screenshots/desktop.png)
+
+![Mobile screenshot](docs/screenshots/mobile.png)
+
 No paid services. Everything runs locally: SQLite storage, plain web UI, TypeScript core.
+
+## Why ReviewQueue?
+
+Dashboards show you everything; ReviewQueue tells you what to do next. It merges four sources into one ranked list and ends in a single review action (approve / reply / snooze / dismiss) that clears the queue.
+
+| Tool | What it does | What's missing |
+| --- | --- | --- |
+| wxt-dev/queue | API-only queue | No human review flow or ranking |
+| roostorg/coop | Heavy moderation platform | Dashboards, but no single-action ending |
+| leanprover-community/queueboard-archive | Dashboard-only | No merged sources or action |
+| gratipay/project-review | Single-source queue | No cross-source merge |
+| **ReviewQueue** | Merged, ranked, action-first | — |
+
+## Features
+
+- Unified local store (SQLite) merging GitHub PR comments, CI status, Obsidian vault notes and calendar events
+- Ranking engine scoring items by urgency, source and age, surfacing one top next-action
+- One-click review action per item (approve, reply, snooze, dismiss) that clears the queue
+- CLI + local web UI (plain web, no paid services)
+- Watch mode: polls sources on a timer and re-ranks
+- Framework-free core package (`src/core`), so it can be wrapped as an Obsidian / VS Code plugin
 
 ## Requirements
 
