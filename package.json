@@ -8,7 +8,9 @@
     "test:watch": "vitest",
     "dev": "vite",
     "cli": "tsx src/cli/index.ts",
-    "reviewqueue": "tsx src/cli/index.ts"
+    "reviewqueue": "tsx src/cli/index.ts",
+    "build": "vite build",
+    "preview": "vite preview"
   },
   "keywords": [],
   "author": "",
